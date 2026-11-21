@@ -25,6 +25,18 @@ vim.keymap.set("n", "<leader>w", ":w<CR>")
 -- Compile and Run Shortcut
 vim.keymap.set("n", "<leader>r", ":w<CR>:!g++ -g -std=gnu++17 % -o %:r.exe && start %:r.exe<CR>")
 
+-- Compile and Run Shortcut (For my app NMPS)
+vim.keymap.set("n", "<leader>m", function()
+    vim.cmd("w")
+    vim.cmd("botright 12new")
+    vim.fn.termopen({
+        "cmd.exe",
+        "/c",
+        'cd /d "C:/Users/jolyd/Desktop/Projects/NMPS" && g++ -g -std=gnu++17 nmps.cpp Shared/window.cpp -o nmps.exe && nmps.exe'
+    })
+    vim.cmd("startinsert")
+end)
+
 -- Lua config Shortcut
 vim.keymap.set("n", "<leader>l", ":e " .. vim.fn.stdpath("config") .. "/init.lua<CR>")
 
