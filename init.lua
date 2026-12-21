@@ -22,8 +22,11 @@ vim.opt.undofile = true
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>w", ":w<CR>")
 
--- Compile and Run Shortcut
-vim.keymap.set("n", "<leader>r", ":w<CR>:!g++ -g -std=gnu++17 % -I C:/Users/jolyd/Desktop/Projects/NMPS -o %:r.exe -luser32 -lgdi32 -lwinmm && start %:r.exe<CR>")
+-- Compile and Run Shortcut (no console window)
+vim.keymap.set("n", "<leader>r", ":w<CR>:!g++ -g -std=gnu++17 % -I C:/Users/jolyd/Desktop/Projects/NMPS -o %:r.exe -luser32 -lgdi32 -lwinmm -mwindows && start %:r.exe<CR>")
+
+-- Same, but keeps the console so you can see printed text
+vim.keymap.set("n", "<leader>R", ":w<CR>:!g++ -g -std=gnu++17 % -I C:/Users/jolyd/Desktop/Projects/NMPS -o %:r.exe -luser32 -lgdi32 -lwinmm && start %:r.exe<CR>")
 
 vim.keymap.set("n", "<leader>m", function()
     vim.cmd("w")
@@ -31,7 +34,7 @@ vim.keymap.set("n", "<leader>m", function()
     vim.fn.termopen(
         'cd /d C:\\Users\\jolyd\\Desktop\\Projects\\NMPS && ' ..
         'taskkill /F /IM nmps.exe >nul 2>&1 & ' ..
-        'g++ -g -std=gnu++17 nmps.cpp Shared/window.cpp -o nmps.exe -luser32 -lgdi32 -lwinmm && nmps.exe'
+        'g++ -g -std=gnu++17 nmps.cpp -o nmps.exe -luser32 -lgdi32 -lwinmm && nmps.exe'
     )
     vim.cmd("startinsert")
 end)
